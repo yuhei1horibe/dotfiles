@@ -54,43 +54,94 @@ if !has('nvim')
 
     " YouCompleteMe configuration
     let s:rumtimepath = expand('/home/yuhei/.cache/dein/repos/github.com/Shougo')
+
+    " Color scheme
+    set t_Co=256
+    set background=dark
+    syntax on
+
+    colorscheme harlequin
+    " colorscheme gruvbox
+
+    " Color scheme fix
+    if &term =~ '256color'
+        " Disable Background Color Erase (BCE) so that color schemes
+        " work properly when Vim is used inside tmux and GNU screen.
+        set t_ut=
+    endif
 else
 lua << EOF
+    vim.iter(vim.pack.get())
+     :filter(function(x) return not x.active end)
+     :map(function(x) return x.spec.name end)
+     :totable()
+
     vim.pack.add({
-        { src = 'https://github.com/nielsmadan/harlequin'      },
-        { src = 'https://github.com/morhetz/gruvbox'           },
-        { src = 'https://github.com/scrooloose/nerdtree'       },
-        { src = 'https://github.com/will133/vim-dirdiff'       },
-        { src = 'https://github.com/nachumk/systemverilog.vim' },
-        { src = 'https://github.com/airblade/vim-gitgutter'    },
-        { src = 'https://github.com/ibhagwan/fzf-lua'          },
-        { src = 'https://github.com/windwp/nvim-autopairs'     },
-        { src = 'https://github.com/neovim/nvim-lspconfig'     }
+        -- Color scheme
+        -- { src = 'https://github.com/nielsmadan/harlequin'            },
+        -- { src = 'https://github.com/morhetz/gruvbox'                 },
+        -- { src = 'https://github.com/loctvl842/monokai-pro.nvim'      },
+        -- { src = 'https://github.com/rebelot/kanagawa.nvim'           },
+        { src = 'https://github.com/savq/melange-nvim'               },
+
+        { src = 'https://github.com/scrooloose/nerdtree'             },
+        { src = 'https://github.com/will133/vim-dirdiff'             },
+        { src = 'https://github.com/nachumk/systemverilog.vim'       },
+        { src = 'https://github.com/airblade/vim-gitgutter'          },
+        { src = 'https://github.com/ibhagwan/fzf-lua'                },
+        { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
+        { src = 'https://github.com/windwp/nvim-autopairs'           },
+        { src = 'https://github.com/neovim/nvim-lspconfig'           }
     })
-    require('nvim-autopairs').setup {}
-    vim.o.termguicolors = false
+    -- require('nvim-autopairs').setup {}
+    -- require('kanagawa').setup {}
+
+    -- Tree sitter
+    local tree_sitter = require('nvim-treesitter')
+
+    tree_sitter.setup {}
+    tree_sitter.install {
+        'bash',
+        'c',
+        'cpp',
+        'lua',
+        'typescript',
+        'vim'
+    }
+    vim.api.nvim_create_autocmd('FileType', {
+        pattern = { 'c', 'cc', 'cpp', 'lua', 'sh', 'ts', 'vim' },
+        callback = function()
+            vim.treesitter.start()
+        end,
+    })
+
+    vim.o.termguicolors = true
 EOF
     packadd termdebug
+
+    " Color scheme
+    " set t_Co=256
+    " set background=dark
+    " syntax on
+
+    " colorscheme kanagawa
+    " colorscheme harlequin
+    " colorscheme gruvbox
+    " colorscheme monokai-pro
+    colorscheme melange
+
+    " " Color scheme fix
+    " if &term =~ '256color'
+    "     " Disable Background Color Erase (BCE) so that color schemes
+    "     " work properly when Vim is used inside tmux and GNU screen.
+    "     set t_ut=
+    " endif
 endif
 
 " vim-gitgutter
 let g:gitgutter_terminal_reports_focus=0
 
-" Color scheme
 filetype plugin indent on
-set t_Co=256
-set background=dark
-syntax on
-
-colorscheme harlequin
-" colorscheme gruvbox
-
-" Color scheme fix
-if &term =~ '256color'
-    " Disable Background Color Erase (BCE) so that color schemes
-    " work properly when Vim is used inside tmux and GNU screen.
-    set t_ut=
-endif
 
 " Key map for NERDTree
 silent! nmap <C-n> :NERDTreeToggle<CR>
