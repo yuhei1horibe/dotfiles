@@ -1,7 +1,7 @@
 [diff]
-	tool = vimdiff
+	tool = nvimdiff
 [merge]
-	tool = vimdiff
+	tool = nvimdiff
 [log]
 	decorate = auto
 
@@ -13,8 +13,5 @@
   ui = true
   pager = true
 
-[user]
-	name = Yuhei Horibe
-	email = yuhei1.horibe@gmail.com
 [core]
-	editor = vim
+	editor = nvim

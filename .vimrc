@@ -93,7 +93,7 @@ lua << EOF
         { src = 'https://github.com/windwp/nvim-autopairs'           },
         { src = 'https://github.com/neovim/nvim-lspconfig'           }
     })
-    -- require('nvim-autopairs').setup {}
+    require('nvim-autopairs').setup {}
     -- require('kanagawa').setup {}
 
     -- Tree sitter
