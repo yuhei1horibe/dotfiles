@@ -69,6 +69,7 @@ if !has('nvim')
         " work properly when Vim is used inside tmux and GNU screen.
         set t_ut=
     endif
+    silent! nmap <C-p> :FZF<CR>
 else
 lua << EOF
     vim.iter(vim.pack.get())
@@ -87,14 +88,18 @@ lua << EOF
         { src = 'https://github.com/scrooloose/nerdtree'             },
         { src = 'https://github.com/will133/vim-dirdiff'             },
         { src = 'https://github.com/nachumk/systemverilog.vim'       },
-        { src = 'https://github.com/airblade/vim-gitgutter'          },
+        { src = 'https://github.com/lewis6991/gitsigns.nvim'         },
         { src = 'https://github.com/ibhagwan/fzf-lua'                },
         { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
         { src = 'https://github.com/windwp/nvim-autopairs'           },
-        { src = 'https://github.com/neovim/nvim-lspconfig'           }
+        { src = 'https://github.com/neovim/nvim-lspconfig'           },
+        { src = 'https://github.com/mason-org/mason.nvim'            }
     })
     require('nvim-autopairs').setup {}
     -- require('kanagawa').setup {}
+
+    require('mason').setup {}
+    require('fzf-lua').setup {}
 
     -- Tree sitter
     local tree_sitter = require('nvim-treesitter')
@@ -118,6 +123,7 @@ lua << EOF
     vim.o.termguicolors = true
 EOF
     packadd termdebug
+    silent! nmap <C-p> :FzfLua files<CR>
 
     " Color scheme
     " set t_Co=256
@@ -145,7 +151,6 @@ filetype plugin indent on
 
 " Key map for NERDTree
 silent! nmap <C-n> :NERDTreeToggle<CR>
-silent! nmap <C-p> :FZF<CR>
 
 let g:ctrlp_use_caching = 1
 let g:ctrlp_working_path_mode = 'ra'
@@ -215,7 +220,7 @@ end
 
 -- Use a loop to conveniently call 'setup' on multiple servers and
 -- map buffer local keybindings when the language server attaches
-local servers = { 'ccls', 'bashls', 'cmake', 'tsserver' }
+local servers = { 'ccls', 'bashls', 'cmake', 'tsserver', 'slang_server' }
 for _, lsp in ipairs(servers) do
   vim.lsp.config[lsp] = {
     on_attach = on_attach,
