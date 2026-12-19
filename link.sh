@@ -9,6 +9,10 @@ if [ ! -e backup ]; then
 	mkdir backup
 fi
 
+if [ ! -e ~/.config/nvim ]; then
+	mkdir -p ~/.config/nvim
+fi
+
 if [ -e ~/.cache/dein ]; then
 	mv ~/.cache/dein ./backup/
 fi
@@ -19,6 +23,10 @@ fi
 
 if [ -e ~/.vimrc ]; then
 	mv ~/.vimrc ./backup/
+fi
+
+if [ -e ~/.config/nvim/init.lua ]; then
+	mv ~/.config/nvim/init.lua ./backup/
 fi
 
 if [ -e ~/.bashrc ]; then
@@ -40,6 +48,7 @@ fi
 # .filesへのリンクを作る
 ln -s $CUR_PATH/.vim ~/
 ln -s $CUR_PATH/.vimrc ~/
+ln -s $CUR_PATH/init.lua ~/.config/nvim/
 ln -s $CUR_PATH/.bashrc ~/
 ln -s $CUR_PATH/.bash_profile ~/
 ln -s $CUR_PATH/.gitconfig ~/

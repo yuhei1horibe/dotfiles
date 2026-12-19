@@ -3,6 +3,7 @@
 if [ -e ./backup ]; then
 	rm ~/.cache/dein
 	rm ~/.vim
+	rm ~/.config/nvim/init.lua
 	rm ~/.vimrc
 	rm ~/.bash_profile
 	rm ~/.bashrc
@@ -11,6 +12,7 @@ if [ -e ./backup ]; then
 
 	mv ./backup/dein ~/.cache/
 	mv ./backup/.vim ~/
+	mv ./backup/init.lua ~/.config/nvim/
 	mv ./backup/.vimrc ~/
 	mv ./backup/.bash_profile ~/
 	mv ./backup/.bashrc ~/
