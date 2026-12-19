@@ -1,14 +1,17 @@
-vim.opt.tabstop       = 4
-vim.opt.expandtab     = true
-vim.opt.softtabstop   = 4
-vim.opt.shiftwidth    = 4
-vim.opt.number        = true
-vim.opt.hlsearch      = true
+vim.opt.tabstop        = 4
+vim.opt.expandtab      = true
+vim.opt.softtabstop    = 4
+vim.opt.shiftwidth     = 4
+vim.opt.number         = true
+vim.opt.hlsearch       = true
 
-vim.opt.completeopt   = menu,menuone,noselect
+vim.opt.completeopt    = menu,menuone,noselect
 
-vim.o.termguicolors   = true
+vim.g.overwritewarning = false
 
+vim.o.termguicolors    = true
+
+-- For nvim-tree
 vim.g.loaded_netrw       = 1
 vim.g.loaded_netrwPlugin = 1
 
@@ -30,7 +33,6 @@ vim.pack.add({
 
     { src = 'https://github.com/nvim-tree/nvim-web-devicons'     },
     { src = 'https://github.com/nvim-tree/nvim-tree.lua'         },
-    { src = 'https://github.com/will133/vim-dirdiff'             },
     { src = 'https://github.com/nachumk/systemverilog.vim'       },
     { src = 'https://github.com/lewis6991/gitsigns.nvim'         },
     { src = 'https://github.com/ibhagwan/fzf-lua'                },
@@ -59,7 +61,7 @@ require('nvim-tree').setup({
     on_attach = nvim_tree_on_attach
 })
 
-vim.cmd.packadd('termdebug')
+vim.cmd.packadd({ 'termdebug', bang = true })
 
 -- Color scheme
 vim.cmd('colorscheme melange')
@@ -78,7 +80,6 @@ tree_sitter.install {
     'lua',
     'typescript',
     'vim',
-    'verilog',
     'systemverilog'
 }
 vim.api.nvim_create_autocmd('FileType', {
